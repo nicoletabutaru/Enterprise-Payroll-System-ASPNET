@@ -1,0 +1,229 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Sistem Salarizare - Nicoleta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #881337 100%);
+            min-height: 100vh;
+        }
+        .page-wrapper {
+            width: 94%;
+            max-width: 1320px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Header Mov + Accente Rosii */
+        .header-box {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 60%, #9f1239 100%);
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header-left h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .header-left span {
+            font-size: 13px;
+            color: #f3e8ff;
+            display: block;
+            margin-top: 4px;
+        }
+        .server-clock {
+            margin-top: 12px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.12);
+            border-left: 4px solid #fb7185;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+        .ads-container {
+            display: flex;
+            gap: 15px;
+        }
+        .ads-container img {
+            width: 155px;
+            height: 90px;
+            object-fit: cover;
+            border: 2px solid #fda4af;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Meniu principal */
+        .menu-bar {
+            background-color: #2e1065;
+            padding: 0 25px;
+            border-bottom: 3px solid #e11d48;
+        }
+        .staticMenuItem {
+            color: #f3e8ff;
+            padding: 13px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        .staticMenuItem:hover, .staticHover {
+            background-color: #e11d48;
+            color: #ffffff;
+        }
+        .dynamicMenu {
+            background-color: #4c1d95;
+            border: 1px solid #6d28d9;
+            border-radius: 0 0 6px 6px;
+            z-index: 1000;
+            min-width: 200px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+        .dynamicMenuItem {
+            color: #ffffff;
+            padding: 10px 16px;
+            font-size: 13px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .dynamicMenuItem:hover {
+            background-color: #e11d48;
+        }
+
+        /* Bara butoane rapide (Shortcuts) */
+        .shortcut-panel {
+            background-color: #faf5ff;
+            padding: 10px 30px;
+            border-bottom: 1px solid #e9d5ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-hot {
+            background: linear-gradient(90deg, #6d28d9, #be123c);
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn-hot:hover {
+            opacity: 0.88;
+        }
+
+        /* Zona de continut */
+        .content-area {
+            padding: 30px 35px;
+            min-height: 480px;
+            color: #1e1b4b;
+        }
+        .content-area h2 {
+            color: #581c87;
+            border-bottom: 2px solid #fecdd3;
+            padding-bottom: 8px;
+        }
+
+        @media print {
+            body { background: white; }
+            .header-box, .menu-bar, .shortcut-panel, .no-print { display: none !important; }
+            .page-wrapper { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+            .content-area { padding: 0; }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+        <div class="page-wrapper">
+            <!-- 1. HEADER -->
+            <div class="header-box">
+                <div class="header-left">
+                    <h1>Sistem Integrat de Salarizare</h1>
+                    <span> &bull; Butaru Nicoleta</span>
+
+                    <asp:UpdatePanel ID="UpdatePanelClock" runat="server">
+                        <ContentTemplate>
+                            <asp:Timer ID="TimerClock" runat="server" Interval="1000" OnTick="TimerClock_Tick" />
+                            <div class="server-clock">
+                                Data / Ora Server: <asp:Label ID="lblClock" runat="server" ForeColor="#fda4af" />
+                            </div>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                </div>
+
+                <asp:UpdatePanel ID="UpdatePanelAds" runat="server">
+                    <ContentTemplate>
+                        <asp:Timer ID="TimerAds" runat="server" Interval="4000" OnTick="TimerAds_Tick" />
+                        <div class="ads-container">
+                            <asp:Image ID="imgAd1" runat="server" AlternateText="Reclama 1" />
+                            <asp:Image ID="imgAd2" runat="server" AlternateText="Reclama 2" />
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+
+            <!-- 2. MENIU PRINCIPAL -->
+            <div class="menu-bar">
+                <asp:Menu ID="MainMenu" runat="server" Orientation="Horizontal" RenderingMode="List">
+                    <StaticMenuItemStyle CssClass="staticMenuItem" />
+                    <StaticHoverStyle CssClass="staticHover" />
+                    <DynamicMenuStyle CssClass="dynamicMenu" />
+                    <DynamicMenuItemStyle CssClass="dynamicMenuItem" />
+                    <Items>
+                        <asp:MenuItem Text="HOME" NavigateUrl="~/Home.aspx" />
+                        <asp:MenuItem Text="INTRODUCERE DATE" Selectable="false">
+                            <asp:MenuItem Text="Actualizare date" NavigateUrl="~/Actualizare.aspx" />
+                            <asp:MenuItem Text="Adaugare angajati" NavigateUrl="~/Adaugare.aspx" />
+                            <asp:MenuItem Text="Stergere angajati" NavigateUrl="~/Stergere.aspx" />
+                            <asp:MenuItem Text="Calcul salarii" NavigateUrl="~/CalculSalarii.aspx" />
+                        </asp:MenuItem>
+                        <asp:MenuItem Text="RAPOARTE" Selectable="false">
+                            <asp:MenuItem Text="Stat plata" NavigateUrl="~/StatPlata.aspx" />
+                            <asp:MenuItem Text="Fluturasi" NavigateUrl="~/Fluturasi.aspx" />
+                        </asp:MenuItem>
+                        <asp:MenuItem Text="MODIF_PROCENTE" NavigateUrl="~/ModifProcente.aspx" />
+                    </Items>
+                </asp:Menu>
+            </div>
+
+            <!-- 3. PANEL BUTOANE RAPIDE -->
+            <asp:Panel ID="pnlShortcuts" runat="server" CssClass="shortcut-panel">
+                <strong style="font-size: 13px; color: #581c87;">Acces rapid:</strong>
+                <asp:Button ID="btnScAdd" runat="server" Text="+ Adaugare Angajat" CssClass="btn-hot" PostBackUrl="~/Adaugare.aspx" CausesValidation="false" />
+                <asp:Button ID="btnScUpd" runat="server" Text="Actualizare / Cautare" CssClass="btn-hot" PostBackUrl="~/Actualizare.aspx" CausesValidation="false" />
+                <asp:Button ID="btnScCalc" runat="server" Text="Calcul Salarii" CssClass="btn-hot" PostBackUrl="~/CalculSalarii.aspx" CausesValidation="false" />
+                <asp:Button ID="btnScStat" runat="server" Text="Stat de Plata (A3)" CssClass="btn-hot" PostBackUrl="~/StatPlata.aspx" CausesValidation="false" />
+                <asp:Button ID="btnScFlut" runat="server" Text="Fluturasi" CssClass="btn-hot" PostBackUrl="~/Fluturasi.aspx" CausesValidation="false" />
+            </asp:Panel>
+
+            <!-- 4. ZONA DE CONTINUT -->
+            <div class="content-area">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
